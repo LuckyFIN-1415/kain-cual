@@ -1,15 +1,25 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 
-@theme inline {
+  --color-primary: #7a0016;         /* Maroon Red */
+  --color-primary-dark: #540010;    /* Deeper Maroon */
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #d4af37;       /* Gold */
+  --color-secondary-light: #e8c84a; /* Lighter Gold */
+  --color-secondary-foreground: #1a1000;
+  --color-cream: #fdfbf7;
+  --color-ink: #171717;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #fdfbf7;
+  --foreground: #171717;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +32,75 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ── Heritage Typography ────────────────────────────── */
+.heading-heritage {
+  font-family: var(--font-serif);
+  letter-spacing: 0.08em;
+  font-style: italic;
+}
+
+.heading-display {
+  font-family: var(--font-serif);
+  letter-spacing: 0.12em;
+}
+
+/* ── Tenun Pattern SVG as repeating background ───────── */
+.tenun-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.12'%3E%3Cpath d='M0 0h2v2H0zm4 0h2v2H4zm4 0h2v2H8zm4 0h2v2h-4zm4 0h2v2h-4zm4 0h2v2h-4zm4 0h2v2h-4zm4 0h2v2h-4zM2 2h2v2H2zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zM0 4h2v2H0zm4 4h2v2H4zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zM2 6h2v2H2zm16 0h2v2h-2zM0 8h2v2H0zm4 0h2v2H4zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zM2 10h2v2H2zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zM0 12h2v2H0zm4 0h2v2H4zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zM2 14h2v2H2zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.tenun-pattern-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.08'%3E%3Cpath d='M0 0h2v2H0zm4 0h2v2H4zm4 0h2v2H8zm4 0h2v2h-4zm4 0h2v2h-4zm4 0h2v2h-4zm4 0h2v2h-4zm4 0h2v2h-4zM2 2h2v2H2zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zM0 4h2v2H0zm4 4h2v2H4zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zM2 6h2v2H2zm16 0h2v2h-2zM0 8h2v2H0zm4 0h2v2H4zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zM2 10h2v2H2zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zM0 12h2v2H0zm4 0h2v2H4zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2zM2 14h2v2H2zm8 0h2v2h-2zm8 0h2v2h-2zm8 0h2v2h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ── Heritage Card Border ─────────────────────────────── */
+.heritage-frame {
+  position: relative;
+  border: 1px solid #d4af3740;
+}
+
+.heritage-frame::before,
+.heritage-frame::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: #d4af37;
+  border-style: solid;
+}
+
+.heritage-frame::before {
+  top: 4px;
+  left: 4px;
+  border-width: 2px 0 0 2px;
+}
+
+.heritage-frame::after {
+  bottom: 4px;
+  right: 4px;
+  border-width: 0 2px 2px 0;
+}
+
+/* ── Motif Divider ────────────────────────────────────── */
+.motif-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.motif-divider::before,
+.motif-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+/* ── CTA Gradient ─────────────────────────────────────── */
+.cta-gradient {
+  background: linear-gradient(135deg, #540010 0%, #7a0016 40%, #2a0008 100%);
+}
+
